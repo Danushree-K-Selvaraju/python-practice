@@ -1,0 +1,21 @@
+# A python progrm that prompts the user for consumer's name and total electrical units consumed, and calculates the electricity bill
+Name = input("Enter the name: ")
+units = int(input("Enter the total units consumed:"))
+# calculating the bill according to the tariffs 
+if units <= 100:
+    rate = units*1.50
+elif units >= 101 and units <= 200:
+    new_units1 = units - 100
+    rate = 100*1.50 + new_units1*2.50
+elif units >= 201 and units <= 500:
+    new_units2 = units - 200
+    rate = 100*1.50 + 100*2.5 + new_units2*4
+elif units > 500:
+    new_units3 = units - 500
+    rate = 100*1.50 + 100*2.5 + 300*4 + new_units3*6
+else:
+    print("Invalid units entered.")
+# displaying results
+print("Consumer Name : ", Name)
+print("Units consumed :", units)
+print("Total Electricity Bill : Rs. ", rate )
