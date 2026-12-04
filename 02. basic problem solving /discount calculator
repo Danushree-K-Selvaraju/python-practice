@@ -1,0 +1,24 @@
+# A program that accepts the customers name and the total purchase amount and calculates the applicable discount and displays the final amount
+name = input("Enter the name of the customer :")
+amt = int(input("Enter the purchase amount :"))
+
+if amt < 1000:
+    disc = 0
+elif amt >= 1000 and amt <= 2999 :
+    disc = 5/100
+elif amt >= 3000 and amt <= 4999 :
+    disc = 10/100
+elif amt >= 5000 and amt <= 9999 :
+    disc = 15/100
+else:
+    disc = 20/100
+
+disc_amt = amt*disc
+final_amt = amt - disc_amt
+
+# displaying result
+print("Customer Name : ", name)
+print("Original Amount : Rs. ", amt)
+print("Discount Percentage : ", disc, "%")
+print("Discount Amount : Rs. ", disc_amt)
+print("Final Amount: Rs. ", final_amt)
